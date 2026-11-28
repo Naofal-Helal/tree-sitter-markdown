@@ -26,3 +26,10 @@
   (pipe_table_cell)
 ] @injection.content
   (#set! injection.language "dyno_inline"))
+
+((mention_value) @injection.content
+    (#set! injection.language "python"))
+    
+((property_value) @injection.content
+    (#set! injection.language "python"))
+    

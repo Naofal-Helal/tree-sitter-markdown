@@ -40,6 +40,7 @@ module.exports = grammar({
             $.indented_code_block,
             $.block_quote,
             $.thematic_break,
+            $.data_block,
             $.list,
             $.fenced_code_block,
             $._blank_line,
@@ -194,6 +195,35 @@ module.exports = grammar({
             )
         ),
         language: $ => prec.right(repeat1(choice($._word, common.punctuation_without($, ['{', '}', ',']), $.backslash_escape, $.entity_reference, $.numeric_character_reference))),
+
+        data_block: $ => prec.right(seq(
+          $.data_line,
+          optional($._data_line_property_list),
+        )),
+        data_line: $ => prec.right(seq(
+          alias(/@[a-zA-Z_][a-zA-Z0-9_]*/, $.mention_name),
+          ':',
+          optional($._whitespace),
+          optional(alias(/[^\s][^\n]*/, $.mention_value)),
+          $._line_ending,
+        )),
+        _data_line_property_list: $ => prec.right(
+          repeat1($.data_line_property),
+        ),
+        data_line_property: $ => prec.right(seq(
+          optional($._no_indented_chunk),
+          optional($._whitespace),
+          $._list_marker_minus,
+          optional($._whitespace),
+          alias(/[a-zA-Z0-9_.-]*/, $.property_key),
+          optional($._whitespace),
+          ':',
+          optional($._whitespace),
+          alias(/[^\s][^\n]*/, $.property_value),
+          $._close_block,
+          $._newline,
+          $._block_close,
+        )),
 
         // An HTML block. We do not emit addition nodes relating to the kind or structure or of the
         // html block as this is best done using language injections and a proper html parsers.

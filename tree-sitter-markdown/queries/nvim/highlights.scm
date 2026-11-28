@@ -121,3 +121,6 @@
 (backslash_escape) @string.escape
 
 (inline) @spell
+
+(mention_name) @markup.link
+(property_key) @markup.link

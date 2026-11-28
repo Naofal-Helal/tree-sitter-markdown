@@ -45,3 +45,6 @@
 ] @punctuation.special
 
 (backslash_escape) @string.escape
+
+(mention_name) @markup.link
+(property_key) @markup.link
